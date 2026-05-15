@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rousseau Construction | Editorial Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        noir: '#0a0a0a',     // Deep editorial black
+                        gold: '#c5a059',     // Soft gold accent
+                        goldLight: '#dcc698', // Lighter gold for hovers
+                        paper: '#ffffff',    // Pure white background
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica', 'Arial', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'], // Added for editorial headings
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #0a0a0a;
+            overflow-x: hidden;
+        }
+        
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #ffffff; }
+        ::-webkit-scrollbar-thumb { background: #c5a059; }
+
+        /* Logo Animation */
+        .logo-text-anim {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeUpLogo 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        .logo-line-anim {
+            width: 0;
+            animation: expandLine 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s forwards;
+        }
+        
+        @keyframes fadeUpLogo {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes expandLine {
+            to { width: 100%; }
+        }
+
+        /* General Fade Up */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpLogo 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+
+        /* 3D Canvas Container */
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+        #canvas-container:active { cursor: grabbing; }
+
+        /* Editorial Image Hover (Noir to Color) */
+        .editorial-img {
+            filter: grayscale(100%) contrast(110%);
+            transition: filter 0.8s ease, transform 1.2s ease;
+        }
+        .group:hover .editorial-img {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- 0-Opacity Header -->
+    <header class="absolute top-0 left-0 w-full z-50 px-6 py-8 md:px-12 flex justify-between items-start pointer-events-none">
+        <!-- New Animated Test Logo -->
+        <div class="pointer-events-auto group cursor-pointer">
+            <h1 class="font-serif text-2xl md:text-3xl text-white tracking-[0.2em] logo-text-anim">
+                ROUSSEAU
+            </h1>
+            <span class="font-sans font-bold text-[9px] md:text-[10px] text-gold tracking-[0.4em] uppercase block mt-1 logo-text-anim" style="animation-delay: 0.2s;">
+                Construction
+            </span>
+            <div class="h-[1px] bg-gold mt-3 logo-line-anim origin-left"></div>
+        </div>
+
+        <!-- Navigation Labels -->
+        <nav class="hidden md:flex flex-col items-end space-y-3 pointer-events-auto">
+            <a href="#work" class="font-sans font-bold text-[10px] tracking-[0.2em] uppercase text-white hover:text-gold transition-colors duration-300 relative group overflow-hidden">
+                Work
+                <span class="absolute bottom-0 left-0 w-full h-[1px] bg-gold transform translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></span>
+            </a>
+            <a href="#services" class="font-sans font-bold text-[10px] tracking-[0.2em] uppercase text-white hover:text-gold transition-colors duration-300 relative group overflow-hidden">
+                Services
+                <span class="absolute bottom-0 left-0 w-full h-[1px] bg-gold transform translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></span>
+            </a>
+            <a href="#company" class="font-sans font-bold text-[10px] tracking-[0.2em] uppercase text-white hover:text-gold transition-colors duration-300 relative group overflow-hidden">
+                Company
+                <span class="absolute bottom-0 left-0 w-full h-[1px] bg-gold transform translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-noir">
+        <!-- Noir Hero Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="3.jpg" alt="Luxury Modern Mansion" class="w-full h-full object-cover object-center transform scale-105 opacity-60 mix-blend-luminosity" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2850&q=80'" />
+            <!-- Soft gradient for text legibility -->
+            <div class="absolute inset-0 bg-gradient-to-b from-noir/40 via-noir/20 to-noir/80"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-10">
+            <span class="text-gold font-sans font-bold tracking-[0.3em] text-xs uppercase mb-8 block reveal">
+                South Florida & Coral Gables
+            </span>
+            <h2 class="text-white font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.9] mb-8 reveal delay-1 font-normal tracking-tight">
+                Modern <br/>
+                <i class="text-white/90">Noir</i> Luxury.
+            </h2>
+            <p class="text-white/70 font-sans font-light max-w-xl mx-auto text-sm md:text-base leading-relaxed reveal delay-2 mb-16">
+                Curating architectural masterpieces. A synergy of minimalist design, shadow, and unyielding structural integrity.
+            </p>
+            
+            <!-- 3 Editorial Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 reveal delay-3">
+                <a href="#custom-homes" class="w-full sm:w-auto border-b border-white/50 pb-2 text-white hover:border-gold hover:text-gold transition-all duration-300 font-sans font-bold tracking-[0.2em] uppercase text-[10px]">
+                    Custom Home Clients
+                </a>
+                <a href="#realtors-architects" class="w-full sm:w-auto border-b border-white/50 pb-2 text-white hover:border-gold hover:text-gold transition-all duration-300 font-sans font-bold tracking-[0.2em] uppercase text-[10px]">
+                    Realtors & Architects
+                </a>
+                <a href="#investors" class="w-full sm:w-auto border border-gold bg-gold text-noir hover:bg-transparent hover:text-gold transition-all duration-500 font-sans font-bold tracking-[0.2em] uppercase text-[10px] px-8 py-3">
+                    Investors
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial 3D Section -->
+    <section class="w-full bg-paper py-32 border-b border-gray-100">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            <!-- Text Content -->
+            <div class="lg:col-span-5 order-2 lg:order-1">
+                <span class="text-gold font-sans font-bold text-[10px] tracking-[0.3em] uppercase block mb-6">
+                    01 &mdash; Structural Precision
+                </span>
+                <h3 class="font-serif text-4xl md:text-5xl lg:text-6xl text-noir leading-tight mb-8">
+                    The Anatomy of <br/><i>Elegance</i>.
+                </h3>
+                <p class="font-sans font-light text-gray-600 text-sm leading-loose mb-10 max-w-md">
+                    Interact with our foundational blueprint. Every angle is calculated, every volume considered. Drag to rotate the abstract elevation.
+                </p>
+                <div class="flex items-center space-x-3 text-gold">
+                    <div class="h-[1px] w-12 bg-gold"></div>
+                    <span class="text-[9px] font-sans font-bold tracking-widest uppercase">Interactive Model</span>
+                </div>
+            </div>
+
+            <!-- 3D Canvas -->
+            <div class="lg:col-span-7 order-1 lg:order-2 h-[500px] lg:h-[700px] relative bg-[#f9f9f9] border border-gray-200">
+                <div id="canvas-container"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Legacy / Stats (Noir Contrast Section) -->
+    <section class="w-full bg-noir py-32 text-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <span class="text-gold font-sans font-bold text-[10px] tracking-[0.3em] uppercase block mb-6">
+                    02 &mdash; The Legacy
+                </span>
+                <h3 class="font-serif text-4xl md:text-5xl text-white leading-tight">
+                    Crafting <br/>Excellence in <br/>Coral Gables.
+                </h3>
+            </div>
+            <div class="flex flex-col justify-center">
+                <p class="font-sans font-light text-gray-400 text-sm leading-loose mb-12 max-w-lg">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+                </p>
+                <div class="grid grid-cols-2 gap-10 border-t border-white/10 pt-10">
+                    <div>
+                        <span class="block font-serif text-5xl text-gold mb-2">15<span class="text-2xl">+</span></span>
+                        <span class="font-sans font-bold text-[9px] uppercase tracking-[0.2em] text-white/50">Years Active</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-5xl text-gold mb-2">200</span>
+                        <span class="font-sans font-bold text-[9px] uppercase tracking-[0.2em] text-white/50">Projects Built</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial 4 Columns (Grayscale to Color) -->
+    <section class="w-full bg-paper">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 w-full h-[100vh] lg:h-[800px]">
+            
+            <!-- Column 1: Work -->
+            <a href="#work" class="relative group overflow-hidden h-full block border-r border-b border-gray-200">
+                <img src="3.jpg" alt="Work" class="w-full h-full object-cover editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'" />
+                <div class="absolute inset-0 bg-noir/20 group-hover:bg-noir/40 transition-colors duration-700"></div>
+                <div class="absolute inset-0 p-10 flex flex-col justify-between">
+                    <span class="text-gold font-sans font-bold text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-4 group-hover:translate-y-0">Explore</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl italic tracking-wide">Work.</h3>
+                </div>
+            </a>
+
+            <!-- Column 2: Services -->
+            <a href="#services" class="relative group overflow-hidden h-full block border-r border-b border-gray-200">
+                <img src="3.jpg" alt="Services" class="w-full h-full object-cover editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'" />
+                <div class="absolute inset-0 bg-noir/20 group-hover:bg-noir/40 transition-colors duration-700"></div>
+                <div class="absolute inset-0 p-10 flex flex-col justify-between">
+                    <span class="text-gold font-sans font-bold text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-4 group-hover:translate-y-0">Expertise</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl italic tracking-wide">Services.</h3>
+                </div>
+            </a>
+
+            <!-- Column 3: Company -->
+            <a href="#company" class="relative group overflow-hidden h-full block border-r border-b border-gray-200">
+                <img src="3.jpg" alt="Company" class="w-full h-full object-cover editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'" />
+                <div class="absolute inset-0 bg-noir/20 group-hover:bg-noir/40 transition-colors duration-700"></div>
+                <div class="absolute inset-0 p-10 flex flex-col justify-between">
+                    <span class="text-gold font-sans font-bold text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-4 group-hover:translate-y-0">About</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl italic tracking-wide">Company.</h3>
+                </div>
+            </a>
+
+            <!-- Column 4: Portfolio -->
+            <a href="#portfolio" class="relative group overflow-hidden h-full block border-b border-gray-200">
+                <img src="3.jpg" alt="Portfolio" class="w-full h-full object-cover editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'" />
+                <div class="absolute inset-0 bg-noir/20 group-hover:bg-noir/40 transition-colors duration-700"></div>
+                <div class="absolute inset-0 p-10 flex flex-col justify-between">
+                    <span class="text-gold font-sans font-bold text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-4 group-hover:translate-y-0">Archive</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl italic tracking-wide">Portfolio.</h3>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Editorial Footer -->
+    <footer class="bg-paper border-t border-gray-200 py-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+            
+            <div class="flex flex-col">
+                <h2 class="font-serif text-2xl text-noir tracking-[0.2em] mb-1">ROUSSEAU</h2>
+                <span class="font-sans font-bold text-[8px] text-gold tracking-[0.4em] uppercase">Construction</span>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-8 md:gap-16 text-sm">
+                <div class="flex flex-col gap-3">
+                    <span class="font-serif italic text-gray-400">Inquiries</span>
+                    <a href="#" class="font-sans font-bold text-xs tracking-widest uppercase text-noir hover:text-gold transition-colors">info@rousseau.com</a>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <span class="font-serif italic text-gray-400">Location</span>
+                    <span class="font-sans font-bold text-xs tracking-widest uppercase text-noir">Coral Gables, FL</span>
+                </div>
+            </div>
+
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-gray-100 flex justify-between items-center text-[10px] font-sans font-bold text-gray-400 tracking-widest uppercase">
+            <span>&copy; 2026 Rousseau.</span>
+            <div class="space-x-6">
+                <a href="#" class="hover:text-noir transition-colors">Ig.</a>
+                <a href="#" class="hover:text-noir transition-colors">In.</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Setup and Animation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initThreeJS();
+        });
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            
+            const scene = new THREE.Scene();
+            
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.set(10, 8, 12);
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            const houseGroup = new THREE.Group();
+
+            // Updated wireframe color to match the soft gold accent
+            const wireMaterial = new THREE.LineBasicMaterial({ 
+                color: 0xc5a059, 
+                linewidth: 1,
+                transparent: true,
+                opacity: 0.8 
+            });
+
+            function createWireBox(width, height, depth, x, y, z) {
+                const geometry = new THREE.BoxGeometry(width, height, depth);
+                const edges = new THREE.EdgesGeometry(geometry);
+                const line = new THREE.LineSegments(edges, wireMaterial);
+                line.position.set(x, y, z);
+                return line;
+            }
+
+            houseGroup.add(createWireBox(6, 2, 4, 0, 1, 0));
+            houseGroup.add(createWireBox(3, 1.8, 3, -4.5, 0.9, 0.5));
+            houseGroup.add(createWireBox(5, 1.5, 3.5, 0.5, 2.75, 0.5));
+            houseGroup.add(createWireBox(1, 4.5, 1.5, 2.5, 2.25, -1));
+
+            const poolGeo = new THREE.PlaneGeometry(8, 4);
+            const poolEdges = new THREE.EdgesGeometry(poolGeo);
+            const poolLine = new THREE.LineSegments(poolEdges, wireMaterial);
+            poolLine.rotation.x = -Math.PI / 2;
+            poolLine.position.set(1, 0, 4);
+            houseGroup.add(poolLine);
+
+            // Very subtle grid to match paper background
+            const gridHelper = new THREE.GridHelper(20, 20, 0xf0f0f0, 0xf5f5f5);
+            gridHelper.position.y = 0;
+            scene.add(gridHelper);
+
+            scene.add(houseGroup);
+
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+            
+            container.addEventListener('mousedown', (e) => { isDragging = true; });
+            
+            container.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const deltaMove = {
+                        x: e.offsetX - previousMousePosition.x,
+                        y: e.offsetY - previousMousePosition.y
+                    };
+                    
+                    houseGroup.rotation.y += deltaMove.x * 0.005;
+                    houseGroup.rotation.x += deltaMove.y * 0.005;
+                    houseGroup.rotation.x = Math.max(-Math.PI/4, Math.min(Math.PI/4, houseGroup.rotation.x));
+                }
+                previousMousePosition = { x: e.offsetX, y: e.offsetY };
+            });
+            
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, {passive: true});
+            
+            container.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    const deltaMove = {
+                        x: e.touches[0].clientX - previousMousePosition.x,
+                        y: e.touches[0].clientY - previousMousePosition.y
+                    };
+                    houseGroup.rotation.y += deltaMove.x * 0.005;
+                    houseGroup.rotation.x += deltaMove.y * 0.005;
+                    houseGroup.rotation.x = Math.max(-Math.PI/4, Math.min(Math.PI/4, houseGroup.rotation.x));
+                }
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, {passive: true});
+            
+            window.addEventListener('touchend', () => { isDragging = false; });
+
+            const animate = function () {
+                requestAnimationFrame(animate);
+                if (!isDragging) houseGroup.rotation.y += 0.002;
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            const resizeObserver = new ResizeObserver(entries => {
+                for (let entry of entries) {
+                    const width = entry.contentRect.width;
+                    const height = entry.contentRect.height;
+                    renderer.setSize(width, height);
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+                }
+            });
+            
+            resizeObserver.observe(container);
+        }
+    </script>
+</body>
+</html>
